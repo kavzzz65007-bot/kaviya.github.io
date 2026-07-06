@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — EcoLoop</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+</head>
+<body>
+<div class="bg-nodes"></div>
+
+<div class="app-shell">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
+    <a class="brand" href="index.html">
+      <img src="logo.svg" alt="EcoLoop">
+      <div><span>EcoLoop</span><small>DASHBOARD</small></div>
+    </a>
+
+    <div class="side-group">
+      <h4>Monitor</h4>
+      <a class="side-link active" href="#live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 15l4-6 4 4 4-8"/></svg>Live Dashboard</a>
+      <a class="side-link" href="#analytics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/></svg>AI Analytics</a>
+      <a class="side-link" href="#vehicle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="14" height="10" rx="2"/><path d="M17 10l4-2v8l-4-2"/></svg>Vehicle Monitoring</a>
+      <a class="side-link" href="#alerts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>Alerts</a>
+    </div>
+
+    <div class="side-group">
+      <h4>Impact</h4>
+      <a class="side-link" href="#sustainability"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s-8-5.5-8-12a8 8 0 0116 0c0 6.5-8 12-8 12z"/><circle cx="12" cy="10" r="3"/></svg>Sustainability</a>
+      <a class="side-link" href="#reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 3H5a2 2 0 00-2 2v4m18 0V5a2 2 0 00-2-2h-4M3 15v4a2 2 0 002 2h4m10-6v4a2 2 0 01-2 2h-4"/></svg>Reports</a>
+      <a class="side-link" href="#cartridge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="2" width="8" height="20" rx="3"/></svg>Smart Cartridge</a>
+    </div>
+
+    <div class="side-group">
+      <h4>More</h4>
+      <a class="side-link" href="#mobile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>Mobile App</a>
+      <a class="side-link" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 6l8 7 8-7"/></svg>Contact &amp; Support</a>
+      <a class="side-link logout-link" href="#" id="logoutBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>Log out</a>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main class="main">
+    <div class="main-head">
+      <div>
+        <h1>Fleet overview</h1>
+        <p>Vehicle <span id="vehicleTag">EL-204 · KA-09-AB-1173</span> · last sync <span id="syncTime">just now</span></p>
+      </div>
+      <div class="user-chip">
+        <div class="avatar" style="width:28px;height:28px;font-size:.75rem;" id="userInitial">D</div>
+        <span id="userEmail">driver@ecoloop.io</span>
+      </div>
+    </div>
+
+    <!-- ============ LIVE DASHBOARD ============ -->
+    <section id="live">
+      <div class="panel-title">📊 Live Dashboard <span class="tag">real-time</span></div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Real-time CO₂</span><div class="kpi-icon" style="background:var(--teal-dim);color:var(--teal);">🫧</div></div>
+          <div class="kpi-value" id="kpiCo2">412<span> ppm</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:52%"></div></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Carbon Monoxide (CO)</span><div class="kpi-icon" style="background:var(--amber-dim);color:var(--amber);">⚠</div></div>
+          <div class="kpi-value" id="kpiCo">6.4<span> ppm</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:34%;background:linear-gradient(90deg,var(--amber),var(--green));"></div></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Exhaust Temperature</span><div class="kpi-icon" style="background:var(--red-dim);color:var(--red);">🌡</div></div>
+          <div class="kpi-value" id="kpiTemp">184<span> °C</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:61%;background:linear-gradient(90deg,var(--red),var(--amber));"></div></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-top"><span class="kpi-label">Exhaust Pressure</span><div class="kpi-icon" style="background:var(--green-dim);color:var(--green);">📈</div></div>
+          <div class="kpi-value" id="kpiPress">1.8<span> bar</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:44%"></div></div>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-top:20px;">
+        <div class="chart-card">
+          <h3>CO₂ captured (estimated)</h3>
+          <div class="sub">Last 12 hours · kilograms</div>
+          <div class="chart-canvas-wrap"><canvas id="co2Chart"></canvas></div>
+        </div>
+        <div class="status-list">
+          <div class="status-row"><div class="left"><span class="dot green"></span> Cartridge status</div><span class="pill green">78% capacity</span></div>
+          <div class="status-row"><div class="left"><span class="dot green"></span> Today's carbon savings</div><span class="pill green">3.2 kg CO₂</span></div>
+          <div class="status-row"><div class="left"><span class="dot amber"></span> Vehicle health status</div><span class="pill amber">Check due in 4 days</span></div>
+          <div class="status-row"><div class="left"><span class="dot green"></span> Eco score</div><span class="pill green">86 / 100</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="lane-divider" style="margin:40px 0;"></div>
+
+    <!-- ============ AI ANALYTICS ============ -->
+    <section id="analytics">
+      <div class="panel-title">🤖 AI Analytics <span class="tag">predictive</span></div>
+      <div class="two-col">
+        <div class="chart-card">
+          <h3>Emission prediction — next 6 hours</h3>
+          <div class="sub">Modeled from current driving pattern &amp; route</div>
+          <div class="chart-canvas-wrap"><canvas id="predictChart"></canvas></div>
+        </div>
+        <div class="status-list">
+          <div class="status-row"><div class="left">Carbon capture efficiency</div><span class="pill green">91%</span></div>
+          <div class="status-row"><div class="left">Eco driving score</div><span class="pill green">86 / 100</span></div>
+          <div class="status-row"><div class="left">Fuel consumption analysis</div><span class="pill amber">9.4 L / 100km</span></div>
+          <div class="status-row"><div class="left">AI maintenance prediction</div><span class="pill amber">Service in ~4 days</span></div>
+        </div>
+      </div>
+      <div class="grid grid-3" style="margin-top:20px;">
+        <div class="card">
+          <div class="num">RECOMMENDATION</div>
+          <h3>Ease off hard acceleration</h3>
+          <p>Sudden throttle spikes on the highway segment raised CO output by 11% this week.</p>
+        </div>
+        <div class="card">
+          <div class="num">RECOMMENDATION</div>
+          <h3>Schedule cartridge swap</h3>
+          <p>Capture efficiency drops below 80% once capacity crosses 85% — plan a swap this week.</p>
+        </div>
+        <div class="card">
+          <div class="num">MONTHLY REPORT</div>
+          <h3>Carbon reduction: 96.4 kg</h3>
+          <p>Captured and converted carbon this month, equal to roughly 4.4 trees' annual absorption.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="lane-divider" style="margin:40px 0;"></div>
+
+    <!-- ============ VEHICLE MONITORING ============ -->
+    <section id="vehicle">
+      <div class="panel-title">🚗 Vehicle Monitoring <span class="tag">status colors</span></div>
+      <div class="status-list">
+        <div class="status-row"><div class="left"><span class="dot green"></span> Vehicle status</div><span class="pill green">ON · engine running</span></div>
+        <div class="status-row"><div class="left"><span class="dot green"></span> Engine health</div><span class="pill green">Normal</span></div>
+        <div class="status-row"><div class="left"><span class="dot amber"></span> Exhaust temperature</div><span class="pill amber">184°C · attention needed</span></div>
+        <div class="status-row"><div class="left"><span class="dot green"></span> Pressure monitoring</div><span class="pill green">Normal</span></div>
+        <div class="status-row"><div class="left"><span class="dot green"></span> Gas sensor status</div><span class="pill green">Connected</span></div>
+        <div class="status-row"><div class="left"><span class="dot amber"></span> Smart cartridge health</div><span class="pill amber">78% · replace soon</span></div>
+        <div class="status-row"><div class="left"><span class="dot green"></span> Sensor connectivity</div><span class="pill green">6 / 6 online</span></div>
+      </div>
+      <p style="margin-top:16px;font-size:.82rem;color:var(--text-dim);">🟢 Green = Normal &nbsp;·&nbsp; 🟡 Yellow = Attention needed &nbsp;·&nbsp; 🔴 Red = Maintenance required</p>
+    </section>
+
+    <div class="lane-divider" style="margin:40px 0;"></div>
+
+    <!-- ============ ALERTS ============ -->
+    <section id="alerts">
+      <div class="panel-title">🚨 Alerts</div>
+      <div class="alert-row amber">
+        <div class="a-icon">⚠</div>
+        <div><h4>Exhaust temperature elevated</h4><p>Reading of 184°C is above the 170°C comfort threshold. Monitoring closely.</p></div>
+        <time>12 min ago</time>
+      </div>
+      <div class="alert-row amber">
+        <div class="a-icon">⚠</div>
+        <div><h4>Cartridge nearing capacity</h4><p>Smart cartridge is at 78% — replacement recommended within the week.</p></div>
+        <time>2 hr ago</time>
+      </div>
+      <div class="alert-row red">
+        <div class="a-icon">✕</div>
+        <div><h4>Sensor offline — rear gas sensor</h4><p>Rear gas sensor lost connection briefly at 06:42. Reconnected automatically.</p></div>
+        <time>Yesterday</time>
+      </div>
+      <p style="margin-top:8px;font-size:.82rem;color:var(--text-dim);">Alerts are also sent by App, SMS, and Email notifications.</p>
+    </section>
+
+    <div class="lane-divider" style="margin:40px 0;"></div>
+
+    <!-- ============ SUSTAINABILITY ============ -->
+    <section id="sustainability">
+      <div class="panel-title">🌱 Sustainability</div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="kpi-label">Estimated CO₂ captured</div><div class="kpi-value">96.4<span> kg / mo</span></div></div>
+        <div class="kpi"><div class="kpi-label">Estimated oxygen produced</div><div class="kpi-value">70.2<span> kg / mo</span></div></div>
+        <div class="kpi"><div class="kpi-label">Estimated algal biomass</div><div class="kpi-value">18.6<span> kg / mo</span></div></div>
+        <div class="kpi"><div class="kpi-label">Green score</div><div class="kpi-value">86<span> / 100</span></div></div>
+      </div>
+      <div class="two-col" style="margin-top:20px;">
+        <div class="status-list">
+          <div class="status-row"><div class="left">Estimated trees equivalent</div><span class="pill green">4.4 trees / mo</span></div>
+          <div class="status-row"><div class="left">Carbon credit estimate</div><span class="pill green">₹ 1,120 / mo</span></div>
+          <div class="status-row"><div class="left">Carbon footprint (net)</div><span class="pill amber">–34% vs. baseline</span></div>
+        </div>
+        <div class="chart-card">
+          <h3>UN SDGs supported</h3>
+          <div class="sub">EcoLoop's contribution mapped to global goals</div>
+          <div class="sdg-grid">
+            <div class="sdg"><b>SDG 7</b><span>Affordable &amp; Clean Energy</span></div>
+            <div class="sdg"><b>SDG 9</b><span>Industry, Innovation &amp; Infrastructure</span></div>
+            <div class="sdg"><b>SDG 11</b><span>Sustainable Cities &amp; Communities</span></div>
+            <div class="sdg"><b>SDG 12</b><span>Responsible Consumption &amp; Production</span></div>
+            <div class="sdg"><b>SDG 13</b><span>Climate Action</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="lane-divider" style="margin:40px 0;"></div>
+
+    <!-- ============ REPORTS ============ -->
+    <section id="reports">
+      <div class="panel-title">📄 Reports</div>
+      <div class="report-grid">
+        <div class="report-card">
+          <div class="num">DAILY</div>
+          <h3>Daily emission report</h3>
+          <p>CO₂, CO, and capture totals for today, broken down by hour.</p>
+          <div class="r-actions"><a class="btn btn-ghost">PDF</a><a class="btn btn-ghost">Excel</a></div>
+        </div>
+        <div class="report-card">
+          <div class="num">WEEKLY</div>
+          <h3>Weekly report</h3>
+          <p>Seven-day trend across all sensors with an eco-score comparison.</p>
+          <div class="r-actions"><a class="btn btn-ghost">PDF</a><a class="btn btn-ghost">Excel</a></div>
+        </div>
+        <div class="report-card">
+          <div class="num">MONTHLY</div>
+          <h3>Monthly report</h3>
+          <p>Full monthly carbon capture and conversion summary.</p>
+          <div class="r-actions"><a class="btn btn-ghost">PDF</a><a class="btn btn-ghost">Excel</a></div>
+        </div>
+        <div class="report-card">
+          <div class="num">CAPTURE</div>
+          <h3>Carbon capture report</h3>
+          <p>Detailed capture efficiency and cartridge performance log.</p>
+          <div class="r-actions"><a class="btn btn-ghost">PDF</a><a class="btn btn-ghost">Excel</a></div>
+        </div>
+        <div class="report-card">
+          <div class="num">VEHICLE</div>
+          <h3>Vehicle performance report</h3>
+          <p>Engine health, fuel use, and maintenance history in one file.</p>
+          <div class="r-actions"><a class="btn btn-ghost">PDF</a><a class="btn btn-ghost">Excel</a></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="lane-divider" style="margin:40px 0;"></div>
+
+    <!-- ============ SMART CARTRIDGE ============ -->
+    <section id="cartridge">
+      <div class="panel-title">⚙️ Smart Cartridge</div>
+      <div class="chart-card">
+        <div class="cartridge-visual">
+          <div class="tube"><div class="tube-fill" style="height:78%;"></div></div>
+          <div style="flex:1;">
+            <div class="status-list">
+              <div class="status-row"><div class="left">Cartridge health</div><span class="pill amber">78% · Good</span></div>
+              <div class="status-row"><div class="left">Remaining capacity</div><span class="pill green">0.66 kg of 3.0 kg</span></div>
+              <div class="status-row"><div class="left">Replacement reminder</div><span class="pill amber">In ~6 days</span></div>
+              <div class="status-row"><div class="left">Estimated capture efficiency</div><span class="pill green">91%</span></div>
+              <div class="status-row"><div class="left">Last replacement</div><span class="pill green">42 days ago</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="lane-divider" style="margin:40px 0;"></div>
+
+    <!-- ============ MOBILE APP ============ -->
+    <section id="mobile">
+      <div class="panel-title">📱 Mobile App</div>
+      <div class="grid grid-3">
+        <div class="card"><div class="card-icon">📡</div><h3>Live sensor data</h3><p>The same real-time readings, wherever you are.</p></div>
+        <div class="card"><div class="card-icon">🤖</div><h3>AI dashboard</h3><p>Predictions and recommendations on the go.</p></div>
+        <div class="card"><div class="card-icon">🍃</div><h3>Eco driving tips</h3><p>Short, actionable tips based on your recent trips.</p></div>
+        <div class="card"><div class="card-icon">💰</div><h3>Carbon savings</h3><p>Track savings and credit estimates from your phone.</p></div>
+        <div class="card"><div class="card-icon">🔔</div><h3>Maintenance notifications</h3><p>Push alerts before small issues become breakdowns.</p></div>
+      </div>
+    </section>
+
+    <div class="lane-divider" style="margin:40px 0;"></div>
+
+    <!-- ============ CONTACT & SUPPORT ============ -->
+    <section id="contact">
+      <div class="panel-title">📞 Contact &amp; Support</div>
+      <div class="two-col">
+        <div class="chart-card">
+          <h3>Frequently asked questions</h3>
+          <details class="faq"><summary>How often does the cartridge need replacing?</summary><div>Typically every 45–60 days depending on driving distance and conditions. The dashboard tracks this for you.</div></details>
+          <details class="faq"><summary>What happens if a sensor goes offline?</summary><div>You'll get an instant alert, and the system falls back to the last known reading until it reconnects.</div></details>
+          <details class="faq"><summary>How is the carbon credit estimate calculated?</summary><div>From verified captured CO₂ volume, using standard offset conversion rates, updated monthly.</div></details>
+        </div>
+        <div class="chart-card">
+          <h3>Send feedback</h3>
+          <div class="contact-grid" style="grid-template-columns:1fr;">
+            <input type="text" placeholder="Your name">
+            <input type="email" placeholder="Your email">
+            <textarea placeholder="How can we help?"></textarea>
+            <button class="btn btn-primary" type="button" onclick="alert('Thanks — your message has been noted in this demo build.')">Send message</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

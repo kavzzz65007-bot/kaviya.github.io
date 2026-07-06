@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in — EcoLoop</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-nodes"></div>
+
+<a href="index.html" class="back-home">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+  Back to EcoLoop
+</a>
+
+<div class="login-shell">
+  <div class="login-card">
+    <div class="login-brand">
+      <img src="logo.svg" alt="EcoLoop logo">
+      <span>EcoLoop</span>
+      <small>EMISSION → CARBON → OXYGEN</small>
+    </div>
+    <p class="login-sub">Sign in to view live emission data, AI analytics, and your sustainability reports.</p>
+
+    <form id="loginForm">
+      <div class="field">
+        <label for="email">Email or vehicle ID</label>
+        <input type="text" id="email" placeholder="you@fleet.com" required>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="••••••••" required>
+      </div>
+      <div class="field-row">
+        <label><input type="checkbox" id="remember"> Remember me</label>
+        <a href="#">Forgot password?</a>
+      </div>
+      <button type="submit" class="btn btn-primary">Sign in to dashboard →</button>
+      <p class="form-msg" id="formMsg"></p>
+    </form>
+
+    <p class="login-note">Demo build — enter any email &amp; password to continue. Session is stored only in this browser via <code>localStorage</code>.</p>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
